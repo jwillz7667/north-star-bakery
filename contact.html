@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Send North Star Bakery a pre-order request or question. Find our location and hours.">
+  <title>North Star Bakery | Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/bakery-logo.png" alt="North Star Bakery logo" width="64" height="64">
+      <span>North Star Bakery</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <h1>Contact and Pre-Orders</h1>
+    <p class="intro">Send us a pre-order request or a general question. We reply within one business day. Pre-orders need at least 48 hours notice, and custom cakes need five days.</p>
+
+    <div class="contact-layout">
+      <section class="form-section" aria-labelledby="request-form">
+        <h2 id="request-form">Inquiry and Pre-Order Request</h2>
+        <p>Fields marked with "(required)" must be filled in.</p>
+
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Your Information</legend>
+
+            <div class="form-field">
+              <label for="name">Name (required)</label>
+              <input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="60">
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email (required)</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your Request</legend>
+
+            <fieldset class="radio-group">
+              <legend>Request type (required)</legend>
+              <div class="radio-option">
+                <input type="radio" id="type-preorder" name="request-type" value="pre-order" required>
+                <label for="type-preorder">Pre-order</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="type-cake" name="request-type" value="custom-cake">
+                <label for="type-cake">Custom cake</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="type-question" name="request-type" value="question">
+                <label for="type-question">General question</label>
+              </div>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="pickup-date">Pickup date (required)</label>
+              <input type="date" id="pickup-date" name="pickup-date" min="2026-01-01" max="2027-12-31" required>
+            </div>
+
+            <div class="form-field">
+              <label for="item-details">Item details, such as items, quantities, or cake flavor (required)</label>
+              <textarea id="item-details" name="item-details" rows="5" required minlength="5" maxlength="500"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="allergies">Allergy notes, if applicable</label>
+              <textarea id="allergies" name="allergies" rows="3" maxlength="300"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit">Send Request</button>
+            <button type="reset" class="button-secondary">Clear Form</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="contact-info">
+        <section aria-labelledby="location">
+          <h2 id="location">Location</h2>
+          <address>
+            North Star Bakery<br>
+            218 Polaris Avenue<br>
+            Minneapolis, MN 55408<br>
+            Phone: <a href="tel:+16125550187">(612) 555-0187</a>
+          </address>
+          <p>Street parking is available on Polaris Avenue, and the Route 18 bus stops one block away.</p>
+        </section>
+
+        <section aria-labelledby="hours">
+          <h2 id="hours">Hours of Operation</h2>
+          <table>
+            <caption>Weekly bakery hours</caption>
+            <tbody>
+              <tr><th scope="row">Monday</th><td>Closed</td></tr>
+              <tr><th scope="row">Tuesday to Friday</th><td>6:30 a.m. to 3:00 p.m.</td></tr>
+              <tr><th scope="row">Saturday</th><td>7:00 a.m. to 3:00 p.m.</td></tr>
+              <tr><th scope="row">Sunday</th><td>7:00 a.m. to 1:00 p.m.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-col">
+      <p><strong>North Star Bakery</strong></p>
+      <p>218 Polaris Avenue, Minneapolis, MN 55408</p>
+    </div>
+    <div class="footer-col">
+      <p>Open Tuesday to Sunday. Closed Mondays.</p>
+      <p><a href="contact.html">Request a pre-order</a></p>
+    </div>
+    <p class="copyright">&copy; 2026 North Star Bakery. Baked by hand in our neighborhood.</p>
+  </footer>
+</body>
+</html>

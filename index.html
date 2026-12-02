@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="North Star Bakery is a neighborhood bakery in Minneapolis making bread, pastries, and cakes by hand. Pre-order for pickup.">
+  <title>North Star Bakery | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/bakery-logo.png" alt="North Star Bakery logo" width="64" height="64">
+      <span>North Star Bakery</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Welcome to North Star Bakery</h1>
+        <p>We bake bread, pastries, and cakes by hand every morning for our neighbors, the early commuters, and everyone celebrating something. Come in for a warm loaf, or pre-order your favorites and we will have them ready.</p>
+        <p><a class="button" href="contact.html">Pre-order for pickup</a></p>
+      </div>
+      <img class="hero-image" src="images/bakery-storefront.jpg" alt="The North Star Bakery storefront with its front window full of fresh loaves and a hand-painted sign above the door." width="600" height="400">
+    </section>
+
+    <section aria-labelledby="known-for">
+      <h2 id="known-for">What We're Known For</h2>
+      <div class="card-row">
+        <article class="card">
+          <h3>Slow-Rise Sourdough</h3>
+          <p>Our signature loaf ferments overnight for a crackly crust and a soft, tangy inside.</p>
+        </article>
+        <article class="card">
+          <h3>Morning Pastries</h3>
+          <p>Croissants, cinnamon rolls, and scones out of the oven by 6:30 a.m. for the commuter crowd.</p>
+        </article>
+        <article class="card">
+          <h3>Celebration Cakes</h3>
+          <p>Birthday, shower, and party cakes made to order for families and event planners.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="featured" aria-labelledby="featured-item">
+      <h2 id="featured-item">Featured Item of the Week</h2>
+      <div class="featured-layout">
+        <picture>
+          <source media="(min-width: 768px)" srcset="images/bakery-feature-large.jpg">
+          <img src="images/bakery-feature-small.jpg" alt="A tray of maple pecan sticky buns glazed with caramel and topped with toasted pecans." width="480" height="320">
+        </picture>
+        <div>
+          <h3>Maple Pecan Sticky Buns</h3>
+          <p>Soft brioche rolled with brown sugar and cinnamon, baked in Minnesota maple caramel, and finished with toasted pecans. Available this week only while they last.</p>
+          <p class="price">$4.50 each or $24 for a half dozen</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="welcome-audio">
+      <h2 id="welcome-audio">A Welcome From Our Owner</h2>
+      <p>Listen to a short welcome message about how North Star Bakery got started.</p>
+      <audio controls>
+        <source src="media/bakery-welcome.mp3" type="audio/mpeg">
+        <p>Your browser does not support the audio element. You can <a href="media/bakery-welcome.mp3">download the welcome message</a> instead. In it, our owner welcomes you to North Star Bakery and invites you to stop in for a fresh loaf.</p>
+      </audio>
+    </section>
+
+    <section class="info-box" aria-labelledby="hours-location">
+      <h2 id="hours-location">Hours and Location</h2>
+      <div class="info-row">
+        <address>
+          218 Polaris Avenue<br>
+          Minneapolis, MN 55408<br>
+          <a href="tel:+16125550187">(612) 555-0187</a>
+        </address>
+        <p>Tuesday to Friday: 6:30 a.m. to 3:00 p.m.<br>Saturday: 7:00 a.m. to 3:00 p.m.<br>Sunday: 7:00 a.m. to 1:00 p.m.<br>Closed Mondays</p>
+      </div>
+      <p><a href="contact.html">See full hours and directions</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-col">
+      <p><strong>North Star Bakery</strong></p>
+      <p>218 Polaris Avenue, Minneapolis, MN 55408</p>
+    </div>
+    <div class="footer-col">
+      <p>Open Tuesday to Sunday. Closed Mondays.</p>
+      <p><a href="contact.html">Request a pre-order</a></p>
+    </div>
+    <p class="copyright">&copy; 2026 North Star Bakery. Baked by hand in our neighborhood.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,560 @@
+/* ==========================================================
+   North Star Bakery - Main Stylesheet
+   Mobile-first: base styles are for small screens.
+   Larger screens are handled in the media query at the bottom.
+   ========================================================== */
+
+/* ---------- Color palette and fonts (used on every page) ---------- */
+:root {
+  --navy: #1f2a44;   /* main text, header, footer: the "night sky" */
+  --gold: #e0a43a;   /* accent: buttons, borders, highlights: the "star" */
+  --cream: #fbf5ea;  /* page background: warm, like flour and fresh bread */
+  --white: #ffffff;  /* cards and form fields */
+
+  --font-heading: "Lora", Georgia, serif;
+  --font-body: "Nunito Sans", Arial, sans-serif;
+
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --radius: 8px;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+audio {
+  width: 100%;
+  max-width: 480px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  margin: 0 0 var(--space-md);
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  padding-bottom: var(--space-sm);
+  border-bottom: 3px solid var(--gold);
+  display: inline-block;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 var(--space-md);
+}
+
+a {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+a:hover,
+a:focus {
+  color: var(--navy);
+  background-color: var(--gold);
+}
+
+/* Visible keyboard focus on every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Skip link (hidden until focused with the keyboard) ---------- */
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: -3rem;
+  background-color: var(--gold);
+  padding: var(--space-sm) var(--space-md);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  background-color: var(--navy);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--cream);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+}
+
+.brand:hover,
+.brand:focus {
+  background-color: transparent;
+  color: var(--gold);
+}
+
+.brand img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--cream);
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.nav-list a {
+  display: block;
+  color: var(--cream);
+  text-decoration: none;
+  padding: var(--space-sm) 0.75rem;
+  border-radius: var(--radius);
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+  background-color: var(--gold);
+  color: var(--navy);
+}
+
+/* Highlights the page the visitor is on */
+.nav-list a[aria-current="page"] {
+  border-bottom: 3px solid var(--gold);
+  border-radius: 0;
+}
+
+/* ---------- Main content ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+main > section,
+.contact-layout {
+  margin-bottom: var(--space-lg);
+}
+
+.intro {
+  font-size: 1.15rem;
+  max-width: 65ch;
+}
+
+/* ---------- Home page hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.hero-image {
+  border-radius: var(--radius);
+}
+
+/* ---------- Buttons ---------- */
+.button,
+button {
+  display: inline-block;
+  background-color: var(--gold);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.button:hover,
+.button:focus,
+button:hover,
+button:focus {
+  background-color: var(--navy);
+  color: var(--cream);
+  border-color: var(--navy);
+}
+
+.button-secondary {
+  background-color: var(--white);
+  border-color: var(--navy);
+}
+
+/* ---------- Cards (products, highlights, staff) ---------- */
+.card-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.card {
+  background-color: var(--white);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  box-shadow: 0 2px 6px rgba(31, 42, 68, 0.12);
+  flex: 1;
+}
+
+.price {
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+/* ---------- Featured item, figure, and images ---------- */
+.featured {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+.featured-layout,
+.product-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.featured img,
+.wide-image {
+  border-radius: var(--radius);
+  margin-bottom: var(--space-md);
+}
+
+figure {
+  margin: 0;
+}
+
+/* Photos stretch to fill their column on every screen size */
+.hero-image,
+.wide-image,
+.featured img,
+figure img {
+  width: 100%;
+}
+
+figure img {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+figcaption {
+  background-color: var(--navy);
+  color: var(--cream);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-style: italic;
+}
+
+/* ---------- Hours and location boxes ---------- */
+.info-box {
+  background-color: var(--white);
+  border-left: 6px solid var(--gold);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+.info-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+address {
+  font-style: normal;
+  margin-bottom: var(--space-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: var(--space-sm);
+}
+
+th,
+td {
+  text-align: left;
+  padding: var(--space-sm);
+  border-bottom: 1px solid rgba(31, 42, 68, 0.2);
+}
+
+/* ---------- Contact page and form ---------- */
+.contact-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.form-section,
+.contact-info {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+fieldset {
+  border: 2px solid rgba(31, 42, 68, 0.2);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  margin: 0 0 var(--space-md);
+}
+
+legend {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0 var(--space-sm);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: var(--space-md);
+}
+
+label {
+  font-weight: 700;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.6rem;
+  border: 2px solid var(--navy);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  color: var(--navy);
+  width: 100%;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.radio-option label {
+  font-weight: 400;
+}
+
+input[type="radio"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--navy);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: var(--navy);
+  color: var(--cream);
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.site-footer a {
+  color: var(--gold);
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: var(--navy);
+}
+
+.footer-col p {
+  margin-bottom: var(--space-sm);
+}
+
+.copyright {
+  font-size: 0.9rem;
+  margin: var(--space-md) 0 0;
+}
+
+/* ==========================================================
+   Larger screens (tablets and desktops, 768px and wider)
+   ========================================================== */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  /* Logo on the left, navigation on the right */
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  main {
+    padding: var(--space-lg);
+  }
+
+  /* Hero text and storefront photo sit side by side */
+  .hero {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hero-text,
+  .hero-image {
+    flex: 1;
+  }
+
+  /* Cards go from stacked to a row of three */
+  .card-row {
+    flex-direction: row;
+  }
+
+  /* Featured image and text side by side */
+  .featured-layout {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .featured-layout > * {
+    flex: 1;
+  }
+
+  .featured {
+    padding: var(--space-lg);
+  }
+
+  /* Signature Loaf figure on the left, bread cards stacked on the right */
+  .product-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .product-layout figure,
+  .product-layout .card-row {
+    flex: 1;
+  }
+
+  .product-layout .card-row {
+    flex-direction: column;
+  }
+
+  /* Keep the wide pastry photo from getting too tall */
+  .wide-image {
+    height: 360px;
+    object-fit: cover;
+  }
+
+  .info-row {
+    flex-direction: row;
+    gap: var(--space-lg);
+  }
+
+  /* Form takes two thirds, location and hours take one third */
+  .contact-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .form-section {
+    flex: 2;
+  }
+
+  .contact-info {
+    flex: 1;
+  }
+
+  .form-section,
+  .contact-info {
+    padding: var(--space-lg);
+  }
+
+  .radio-group {
+    flex-direction: row;
+    gap: var(--space-lg);
+  }
+
+  /* Footer columns spread across the width */
+  .site-footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    text-align: left;
+    padding: var(--space-lg);
+  }
+
+  .copyright {
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
