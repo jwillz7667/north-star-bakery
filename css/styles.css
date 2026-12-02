@@ -364,7 +364,7 @@ legend {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
 }
 
 label {
@@ -411,6 +411,140 @@ input[type="radio"] {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
+}
+
+/* ---------- Pre-Order List (Touchstone 4) ---------- */
+.preorder-panel {
+  background-color: var(--white);
+  border: 2px solid var(--tan);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+.preorder-help,
+.preorder-empty {
+  max-width: 65ch;
+}
+
+.preorder-empty {
+  font-style: italic;
+}
+
+.preorder-items {
+  list-style: none;
+  margin: 0 0 var(--space-md);
+  padding: 0;
+}
+
+.preorder-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid rgba(59, 37, 25, 0.2);
+}
+
+.preorder-item-name {
+  font-weight: 700;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.quantity-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.quantity-count {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.remove-button {
+  background-color: var(--white);
+  border-color: var(--brown);
+  padding: 0.5rem 0.75rem;
+}
+
+.preorder-summary {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.preorder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* The hidden attribute must win over display: flex */
+[hidden] {
+  display: none !important;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.add-button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.card .price {
+  margin-bottom: var(--space-md);
+}
+
+.add-button.is-added {
+  background-color: var(--brown);
+  border-color: var(--brown);
+  color: var(--cream);
+}
+
+.card.is-selected {
+  outline: 3px solid var(--tan);
+}
+
+/* ---------- Form messages (Touchstone 4) ---------- */
+/* Space is always reserved for the message, so the page does not jump
+   when an error appears (a jump could make a click miss its button). */
+.error-message {
+  color: #a11d1d;
+  font-weight: 700;
+  margin: 0;
+  min-height: 1.6em;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: #a11d1d;
+  background-color: #fff5f5;
+}
+
+.form-note {
+  background-color: var(--cream);
+  border-left: 4px solid var(--tan);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.success-message {
+  background-color: #eef7ee;
+  border-left: 6px solid #2e6b2e;
+  color: #1f4d1f;
+  font-weight: 700;
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
 }
 
 /* ---------- Footer ---------- */

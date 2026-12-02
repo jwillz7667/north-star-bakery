@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -32,6 +33,18 @@
     <h1>Our Products</h1>
     <p class="intro">Everything is baked fresh each morning. Prices below are ranges, and there is no online checkout. To reserve items, send us a <a href="contact.html">pre-order request</a>.</p>
 
+    <section class="preorder-panel" id="preorder-panel" aria-labelledby="preorder-heading">
+      <h2 id="preorder-heading">Your Pre-Order List</h2>
+      <p class="preorder-help">Tap "Add to pre-order list" on any item below. Your list is saved on this device, and it fills in the pre-order form for you on the Contact page.</p>
+      <p id="preorder-empty" class="preorder-empty">Your list is empty. Start adding breads, pastries, or cakes below.</p>
+      <ul id="preorder-items" class="preorder-items"></ul>
+      <p id="preorder-summary" class="preorder-summary" aria-live="polite"></p>
+      <div id="preorder-actions" class="preorder-actions" hidden>
+        <a class="button" href="contact.html">Send my pre-order request</a>
+        <button type="button" id="clear-list" class="button-secondary">Clear list</button>
+      </div>
+    </section>
+
     <section aria-labelledby="breads">
       <h2 id="breads">Breads</h2>
       <img class="wide-image" src="images/bakery-bread.jpg" alt="Rustic loaves of sourdough and seeded bread lined up behind the glass of the bakery case." width="1200" height="1200">
@@ -41,21 +54,24 @@
           <figcaption>Our Signature Loaf: a hearty, slow-rise sourdough, still warm from the oven.</figcaption>
         </figure>
         <div class="card-row">
-          <article class="card">
+          <article class="card" data-product="signature-sourdough">
             <h3>Signature Sourdough</h3>
             <p>Fermented overnight with local flour. Our most popular loaf.</p>
             <p class="price">$8 to $10</p>
-          </article>
-          <article class="card">
+            <button type="button" class="add-button" data-product="signature-sourdough" aria-label="Add Signature Sourdough to your pre-order list">Add to pre-order list</button>
+            </article>
+          <article class="card" data-product="honey-wheat">
             <h3>Honey Whole Wheat</h3>
             <p>A soft sandwich loaf sweetened with local honey.</p>
             <p class="price">$7 to $9</p>
-          </article>
-          <article class="card">
+            <button type="button" class="add-button" data-product="honey-wheat" aria-label="Add Honey Whole Wheat to your pre-order list">Add to pre-order list</button>
+            </article>
+          <article class="card" data-product="seeded-rye">
             <h3>Seeded Rye</h3>
             <p>Dense and hearty with caraway, sunflower, and flax seeds.</p>
             <p class="price">$8 to $10</p>
-          </article>
+            <button type="button" class="add-button" data-product="seeded-rye" aria-label="Add Seeded Rye to your pre-order list">Add to pre-order list</button>
+            </article>
         </div>
       </div>
     </section>
@@ -63,42 +79,48 @@
     <section aria-labelledby="pastries">
       <h2 id="pastries">Pastries</h2>
       <div class="card-row">
-        <article class="card">
+        <article class="card" data-product="butter-croissant">
           <h3>Butter Croissants</h3>
           <p>Flaky, buttery, and best eaten warm on the way to work.</p>
           <p class="price">$3.50 to $4.50</p>
-        </article>
-        <article class="card">
+          <button type="button" class="add-button" data-product="butter-croissant" aria-label="Add Butter Croissants to your pre-order list">Add to pre-order list</button>
+          </article>
+        <article class="card" data-product="cinnamon-roll">
           <h3>Cinnamon Rolls</h3>
           <p>Swirled with cinnamon sugar and topped with cream cheese icing.</p>
           <p class="price">$4 to $5</p>
-        </article>
-        <article class="card">
+          <button type="button" class="add-button" data-product="cinnamon-roll" aria-label="Add Cinnamon Rolls to your pre-order list">Add to pre-order list</button>
+          </article>
+        <article class="card" data-product="seasonal-scone">
           <h3>Seasonal Scones</h3>
           <p>Made with whatever fruit is in season, from blueberry to apple.</p>
           <p class="price">$3 to $4</p>
-        </article>
+          <button type="button" class="add-button" data-product="seasonal-scone" aria-label="Add Seasonal Scones to your pre-order list">Add to pre-order list</button>
+          </article>
       </div>
     </section>
 
     <section aria-labelledby="cakes">
       <h2 id="cakes">Cakes</h2>
       <div class="card-row">
-        <article class="card">
+        <article class="card" data-product="celebration-cake">
           <h3>Celebration Cakes</h3>
           <p>Round or sheet cakes in vanilla, chocolate, lemon, or carrot, decorated to order. Please order at least five days ahead.</p>
           <p class="price">$35 to $120</p>
-        </article>
-        <article class="card">
+          <button type="button" class="add-button" data-product="celebration-cake" aria-label="Add Celebration Cakes to your pre-order list">Add to pre-order list</button>
+          </article>
+        <article class="card" data-product="cupcake-dozen">
           <h3>Cupcake Dozens</h3>
           <p>A dozen cupcakes in one or two flavors, great for classrooms and office parties.</p>
           <p class="price">$30 to $42</p>
-        </article>
-        <article class="card">
+          <button type="button" class="add-button" data-product="cupcake-dozen" aria-label="Add Cupcake Dozens to your pre-order list">Add to pre-order list</button>
+          </article>
+        <article class="card" data-product="dessert-tray">
           <h3>Event Dessert Trays</h3>
           <p>Mixed bars, cookies, and mini pastries for showers, meetings, and events.</p>
           <p class="price">$45 to $150</p>
-        </article>
+          <button type="button" class="add-button" data-product="dessert-tray" aria-label="Add Event Dessert Trays to your pre-order list">Add to pre-order list</button>
+          </article>
       </div>
     </section>
   </main>

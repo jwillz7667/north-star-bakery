@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -36,26 +37,30 @@
       <section class="form-section" aria-labelledby="request-form">
         <h2 id="request-form">Inquiry and Pre-Order Request</h2>
         <p>Fields marked with "(required)" must be filled in.</p>
+        <p id="prefill-note" class="form-note" hidden></p>
+        <div id="form-success" class="success-message" role="status" tabindex="-1" hidden></div>
 
-        <form action="#" method="post">
+        <form id="contact-form" action="#" method="post" novalidate>
           <fieldset>
             <legend>Your Information</legend>
 
             <div class="form-field">
               <label for="name">Name (required)</label>
-              <input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="60">
+              <input type="text" id="name" aria-describedby="name-error" name="name" autocomplete="name" required minlength="2" maxlength="60">
+              <p class="error-message" id="name-error"></p>
             </div>
 
             <div class="form-field">
               <label for="email">Email (required)</label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
+              <input type="email" id="email" aria-describedby="email-error" name="email" autocomplete="email" required>
+              <p class="error-message" id="email-error"></p>
             </div>
           </fieldset>
 
           <fieldset>
             <legend>Your Request</legend>
 
-            <fieldset class="radio-group">
+            <fieldset class="radio-group" aria-describedby="request-type-error">
               <legend>Request type (required)</legend>
               <div class="radio-option">
                 <input type="radio" id="type-preorder" name="request-type" value="pre-order" required>
@@ -69,21 +74,25 @@
                 <input type="radio" id="type-question" name="request-type" value="question">
                 <label for="type-question">General question</label>
               </div>
+              <p class="error-message" id="request-type-error"></p>
             </fieldset>
 
             <div class="form-field">
               <label for="pickup-date">Pickup date (required)</label>
-              <input type="date" id="pickup-date" name="pickup-date" min="2026-01-01" max="2027-12-31" required>
+              <input type="date" id="pickup-date" aria-describedby="pickup-date-error" name="pickup-date" min="2026-01-01" max="2027-12-31" required>
+              <p class="error-message" id="pickup-date-error"></p>
             </div>
 
             <div class="form-field">
               <label for="item-details">Item details, such as items, quantities, or cake flavor (required)</label>
-              <textarea id="item-details" name="item-details" rows="5" required minlength="5" maxlength="500"></textarea>
+              <textarea id="item-details" aria-describedby="item-details-error" name="item-details" rows="5" required minlength="5" maxlength="500"></textarea>
+              <p class="error-message" id="item-details-error"></p>
             </div>
 
             <div class="form-field">
               <label for="allergies">Allergy notes, if applicable</label>
-              <textarea id="allergies" name="allergies" rows="3" maxlength="300"></textarea>
+              <textarea id="allergies" aria-describedby="allergies-error" name="allergies" rows="3" maxlength="300"></textarea>
+              <p class="error-message" id="allergies-error"></p>
             </div>
           </fieldset>
 
